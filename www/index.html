@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:#02030a;color:var(--tx);font-family:"S
 .full{grid-column:1/-1}
 .t{margin:0 0 8px;font-size:11px;color:var(--cy);display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.22em}
 h1{margin:0;font-size:22px;text-transform:uppercase;letter-spacing:.16em;color:#fff;text-shadow:0 0 14px var(--cy)}h1+small{color:var(--mu);letter-spacing:.08em}
-.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hdr .pw{padding:6px 12px;gap:16px}.hdr .pw p{font-size:18px;margin-top:2px}.hdr .pw input[type=range]{width:110px;vertical-align:middle}
 .badge{color:var(--pk);font-weight:800;letter-spacing:.2em;padding:4px 10px;border:1px solid var(--pk);border-radius:3px;text-shadow:0 0 8px var(--pk);box-shadow:0 0 10px rgba(255,46,136,.35)}
 #time{font-family:"Courier New",monospace;font-size:clamp(40px,11vw,100px);white-space:nowrap;overflow:hidden;max-width:100%;color:#e8fdff;text-shadow:0 0 6px var(--cy),0 0 22px var(--cy);background:var(--dk);border:1px solid var(--ln);border-radius:4px;padding:6px 8px;text-align:center;letter-spacing:.03em}
 #date{text-align:center;margin-top:8px;font-size:18px;letter-spacing:.12em;text-transform:uppercase}#dow{text-align:center;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:13px}
@@ -48,33 +48,30 @@ tr.d td{opacity:.35;text-decoration:line-through}
 .feedlink{color:inherit;text-decoration:none;display:block}.feedlink:hover{color:var(--cy)}
 .tk{cursor:pointer;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:14px;color:var(--pk);text-shadow:0 0 8px rgba(255,46,136,.5)}
 .tk span{display:inline-block;padding-left:100%;animation:tk 120s linear infinite}@keyframes tk{to{transform:translateX(-100%)}}
-.nt{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.nt button{padding:5px 9px;font-size:11px}
+.nt{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.nt button{padding:5px 9px;font-size:11px}.nt button.cy:not(.on){border-color:var(--pk);color:#ffd0e4}
 #nl,#cl{max-height:172px;overflow:auto;-webkit-overflow-scrolling:touch}#nl div,#cl div{padding:7px 0;border-bottom:1px solid rgba(0,229,255,.1);font-size:14px}
 #nl small,#cl small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em}
-#cl div.hot{color:#ffd0e4;border-left:3px solid var(--pk);padding-left:8px;text-shadow:0 0 8px rgba(255,46,136,.4)}
+#nl div.hot{color:#ffd0e4;border-left:3px solid var(--pk);padding-left:8px;text-shadow:0 0 8px rgba(255,46,136,.4)}
 #emb{margin-top:8px;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:#000}#emb iframe{width:100%;height:100%;border:0}
+#wx{display:flex;flex-direction:column}.wk{padding:10px 0 2px;margin-top:auto;font-size:19px;line-height:1.3;color:#bff6ff;text-shadow:0 0 8px rgba(0,229,255,.35);border-top:1px solid var(--ln)}.wk span{animation-duration:220s}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--ln);border-radius:3px}
 @media(max-width:700px){#app{grid-template-columns:1fr}.nc{grid-template-columns:1fr!important}}
 </style></head><body>
 <div id="veil"></div>
 <div id="app">
- <div class="c full"><div class="hdr"><div><h1>rBoLt's Smart Desk</h1><small>Trust No One</small></div><span class="badge">DESK</span></div></div>
+ <div class="c full"><div class="hdr"><div><h1>rBoLt's Smart Desk</h1><small>Trust No One</small></div><div class="pw"><div>BATTERY<p id="bat">--%</p></div><div>NETWORK<p id="net">--</p></div><div>BACKLIGHT<p><input type="range" id="bl" min="0.15" max="1" step="0.05" value="1"></p></div></div></div></div>
  <div class="c full tk"><span id="tks">Loading headlines…</span></div>
  <div class="c"><div id="time">--:--</div><div id="date"></div><div id="dow"></div>
-  <p class="t" style="margin-top:10px">Display backlight</p><input type="range" id="bl" min="0.15" max="1" step="0.05" value="1"></div>
+  </div>
  <div style="display:grid;gap:10px;grid-auto-rows:min-content">
- <div class="c" id="wx"><div class="t">Weather <span><button id="wxRefresh" style="padding:2px 8px">↻</button> <button id="cfg" style="padding:2px 8px">⚙</button></span></div><div id="wt">--</div><div id="wd">Set your city in ⚙</div></div>
- <div class="c"><div class="pw"><div>BATTERY<p id="bat">--%</p></div><div>STATE<p id="chg">--</p></div><div>NETWORK<p id="net">--</p></div></div></div>
+ <div class="c" id="wx"><div class="t">Weather <span><button id="wxRefresh" style="padding:2px 8px">↻</button> <button id="cfg" style="padding:2px 8px">⚙</button></span></div><div id="wt">--</div><div id="wd">Set your city in ⚙</div><div class="tk wk" id="wkt"><span id="wks">Loading global weather headlines…</span></div></div>
  </div>
  <div class="c full"><div class="t"><span id="hh">On this day</span><span id="hn"></span></div>
   <div class="nt" id="htab"><button data-k="e" class="on">Events</button><button data-k="j">Jokes</button><button data-k="f">Facts</button><button id="hnx">Next ⏭</button></div>
   <div style="display:flex;gap:14px;align-items:center;min-height:110px"><img id="himg" hidden alt="" style="width:110px;height:110px;object-fit:cover;border:1px solid var(--ln);border-radius:4px;flex:none">
    <div style="min-width:0"><div id="hy" style="font-size:34px;color:var(--cy);text-shadow:0 0 14px var(--cy);font-weight:300">…</div><div id="ht" style="font-size:18px;line-height:1.4;cursor:pointer">Loading…</div><div id="hdl" style="font-size:18px;line-height:1.4;color:var(--cy);margin-top:8px;text-shadow:0 0 10px rgba(0,229,255,.5)"></div></div></div>
   <div style="font-size:10px;color:var(--mu);margin-top:6px;letter-spacing:.12em">SOURCE: WIKIPEDIA</div></div>
- <div style="display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)" class="full nc">
- <div class="c"><div class="t">News</div><div class="nt" id="nt"></div><div id="nl">Loading…</div></div>
- <div class="c"><div class="t">⚠ Cyber alerts</div><div class="nt" id="ct"></div><div id="cl">Loading…</div></div>
- </div>
+ <div class="c full"><div class="t"><span>News &amp; Cyber alerts</span></div><div class="nt" id="nt"></div><div id="nl">Loading…</div></div>
  <div class="c full"><div class="t">♫ Music and Radio</div>
   <div class="m"><div><div class="bt"><button id="tR" class="on">Music</button><button id="tN">News</button><button id="tP">Sports</button><button id="tF">Find</button><button id="tM">MP3</button><button id="sv" hidden>★ Save</button><button id="pk" hidden>+ Files</button><input type="file" id="fi" accept="audio/*" multiple hidden></div><div class="ad" id="fnd" hidden style="margin:0 0 6px"><input id="fq" placeholder="Search radio stations…"><button id="fgo">Go</button></div><div id="pl"></div></div>
   <div><div id="viz"></div><div class="bt"><button id="pv">⏮</button><button id="pp">▶</button><button id="nx">⏭</button></div>
@@ -86,6 +83,7 @@ tr.d td{opacity:.35;text-decoration:line-through}
  <label>Radio stations (Name|URL per line)<textarea id="sr" rows="5"></textarea></label>
  <label>News radio (Name|URL per line)<textarea id="sn" rows="3"></textarea></label>
  <label>Sports radio (Name|URL per line)<textarea id="sp" rows="3"></textarea></label>
+ <label>Weather headline feeds (Name|RSS URL per line)<textarea id="sw" rows="3"></textarea></label>
  <label>News feeds (Name|RSS URL per line)<textarea id="sf" rows="4"></textarea></label>
  <label>Cyber alert feeds (Name|RSS URL per line)<textarea id="sg" rows="3"></textarea></label>
  <div style="display:flex;gap:8px"><button class="on" type="submit">Save</button><button type="button" id="cx">Cancel</button></div></form></div>
@@ -96,8 +94,9 @@ const L={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(
 const DR="SomaFM Groove Salad|https://ice1.somafm.com/groovesalad-128-mp3\nSomaFM DEF CON Radio|https://ice1.somafm.com/defcon-128-mp3\nSomaFM Secret Agent|https://ice1.somafm.com/secretagent-128-mp3\nSomaFM Lush|https://ice1.somafm.com/lush-128-mp3\nSomaFM Drone Zone|https://ice1.somafm.com/dronezone-128-mp3\nSomaFM Space Station|https://ice1.somafm.com/spacestation-128-mp3\nSomaFM Deep Space One|https://ice1.somafm.com/deepspaceone-128-mp3\nSomaFM cliqhop idm|https://ice1.somafm.com/cliqhop-128-mp3\nSomaFM PopTron|https://ice1.somafm.com/poptron-128-mp3\nSomaFM The Trip|https://ice1.somafm.com/thetrip-128-mp3\nSomaFM Vaporwaves|https://ice1.somafm.com/vaporwaves-128-mp3\nSomaFM Metal Detector|https://ice1.somafm.com/metal-128-mp3\nSomaFM Underground 80s|https://ice1.somafm.com/u80s-128-mp3\nSomaFM Seven Inch Soul|https://ice1.somafm.com/7soul-128-mp3\nSomaFM Black Rock FM|https://ice1.somafm.com/brfm-128-mp3\nRadio Paradise Main|https://stream.radioparadise.com/mp3-128\nRadio Paradise Mellow|https://stream.radioparadise.com/mellow-128\nRadio Paradise Rock|https://stream.radioparadise.com/rock-128\nNightride FM|https://stream.nightride.fm/nightride.mp3\nNightride Darksynth|https://stream.nightride.fm/darksynth.mp3\nNightride Chillsynth|https://stream.nightride.fm/chillsynth.mp3\nNightride Datawave|https://stream.nightride.fm/datawave.mp3";
 const DCY="CISA Alerts|https://www.cisa.gov/cybersecurity-advisories/all.xml\nBleepingComputer|https://www.bleepingcomputer.com/feed/\nThe Hacker News|https://feeds.feedburner.com/TheHackersNews";
 const DRN="BBC World Service|https://stream.live.vc.bbcmedia.co.uk/bbc_world_service\nBBC Radio 4|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm\nBBC Radio 5 Live|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live\nNPR News (US)|https://npr-ice.streamguys1.com/live.mp3\nLBC (UK)|https://media-ssl.musicradio.com/LBCUK";const DRS="BBC Radio 5 Live|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live\nBBC 5 Sports Extra|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live_sports_extra\ntalkSPORT|https://radio.talksport.com/stream";
-const DF="BBC News|https://feeds.bbci.co.uk/news/rss.xml\nFootball (BBC)|https://feeds.bbci.co.uk/sport/football/rss.xml\nFootball (Guardian)|https://www.theguardian.com/football/rss";
-let cfg=L.g('cfg',{city:'',sync:'',radio:DR});cfg.feeds=cfg.feeds||DF;cfg.cyber=cfg.cyber||DCY;cfg.rnews=cfg.rnews||DRN;cfg.rsport=cfg.rsport||DRS;if(cfg.radio.split('\n').length<=3&&/Groove Salad/.test(cfg.radio))cfg.radio=DR;
+const DW="GDACS Global Alerts|https://www.gdacs.org/xml/rss.xml\nExtreme weather (Guardian)|https://www.theguardian.com/environment/extreme-weather/rss\nFloodList|https://floodlist.com/feed";
+const DF="BBC News|https://feeds.bbci.co.uk/news/rss.xml\nFootball (BBC)|https://feeds.bbci.co.uk/sport/football/rss.xml";
+let cfg=L.g('cfg',{city:'',sync:'',radio:DR});cfg.feeds=cfg.feeds||DF;if(cfg.feeds==='BBC News|https://feeds.bbci.co.uk/news/rss.xml\nFootball (BBC)|https://feeds.bbci.co.uk/sport/football/rss.xml\nFootball (Guardian)|https://www.theguardian.com/football/rss')cfg.feeds=DF;cfg.cyber=cfg.cyber||DCY;cfg.wfeeds=cfg.wfeeds||DW;cfg.rnews=cfg.rnews||DRN;cfg.rsport=cfg.rsport||DRS;if(cfg.radio.split('\n').length<=3&&/Groove Salad/.test(cfg.radio))cfg.radio=DR;
 // clock + calendar
 const p2=n=>String(n).padStart(2,'0');let lastDay=-1;
 function tick(){const d=new Date();$('time').textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}`;
@@ -105,9 +104,10 @@ function tick(){const d=new Date();$('time').textContent=`${p2(d.getHours())}:${
  }
 setInterval(tick,1000);tick();
 // backlight
-$('bl').oninput=e=>$('veil').style.opacity=1-e.target.value;
+{const v=L.g('bl',1);$('bl').value=v;$('veil').style.opacity=1-v}
+$('bl').oninput=e=>{$('veil').style.opacity=1-e.target.value;L.s('bl',e.target.value)};
 // battery + network
-if(!navigator.getBattery){$('bat').textContent='N/A';$('chg').textContent='Not supported'}else navigator.getBattery().then(b=>{const u=()=>{$('bat').textContent=Math.round(b.level*100)+'%';$('chg').textContent=b.charging?'Charging':'On battery'};u();b.onlevelchange=b.onchargingchange=u});
+if(!navigator.getBattery){$('bat').textContent='N/A'}else navigator.getBattery().then(b=>{const u=()=>{$('bat').textContent=Math.round(b.level*100)+'%'+(b.charging?' ⚡':'')};u();b.onlevelchange=b.onchargingchange=u});
 function net(){const c=navigator.connection;$('net').textContent=navigator.onLine?(c&&c.effectiveType?c.effectiveType.toUpperCase():'Online'):'Offline';
  $('sig').textContent=navigator.onLine?('Connected'+(c&&c.downlink?` · ${c.downlink} Mb/s`:'')):'No connection'}
 net();addEventListener('online',net);addEventListener('offline',net);setInterval(net,10000);
@@ -154,21 +154,29 @@ async function gf(u){
  try{const r=await tf(u);if(r.ok){const x=prs(await r.text());if(x.length)return x}}catch(e){}
  try{const r=await tf('https://api.allorigins.win/raw?url='+encodeURIComponent(u));if(r.ok){const x=prs(await r.text());if(x.length)return x}}catch(e){}
  const j=await(await tf('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();return j.items.slice(0,15).map(i=>({t:i.title,d:i.pubDate,u:i.link||''}))}
-function rn(){const nt=$('nt');nt.innerHTML='';NF.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.name;if(i===na)b.className='on';b.onclick=()=>{na=i;rn()};nt.append(b)});
- const l=$('nl');l.innerHTML='';const f=NF[na];if(!f||!f.items.length){l.textContent='No headlines (check connection)';return}
- f.items.forEach(i=>{const d=document.createElement('div');const a=document.createElement(i.u?'a':'span');a.textContent=i.t;if(i.u){a.href=i.u;a.target='_blank';a.rel='noopener noreferrer';a.className='feedlink'}d.append(a);const s=document.createElement('small');s.textContent=ago(i.d);d.append(s);l.append(d)})}
+function rn(){const all=[...NF.map(f=>({...f,c:0})),...CF.map(f=>({...f,c:1}))];if(na>=all.length)na=0;
+ const nt=$('nt');nt.innerHTML='';all.forEach((f,i)=>{const b=document.createElement('button');b.textContent=(f.c?'⚠ ':'')+f.name;b.className=(i===na?'on ':'')+(f.c?'cy':'');b.onclick=()=>{na=i;rn()};nt.append(b)});
+ const l=$('nl');l.innerHTML='';const f=all[na];if(!f||!f.items.length){l.textContent='No headlines (check connection)';return}
+ f.items.forEach(i=>{const d=document.createElement('div');if(f.c&&HOT.test(i.t))d.className='hot';
+  const a=document.createElement(i.u?'a':'span');a.textContent=i.t;if(i.u){a.href=i.u;a.target='_blank';a.rel='noopener noreferrer';a.className='feedlink'}d.append(a);
+  const s=document.createElement('small');s.textContent=ago(i.d);d.append(s);l.append(d)})}
 async function news(){const fl=feeds();const r=await Promise.allSettled(fl.map(f=>gf(f.url)));
  NF=fl.map((f,i)=>({name:f.name,items:r[i].status==='fulfilled'?r[i].value:[]}));if(na>=NF.length)na=0;rn();
  const f0=NF.find(f=>f.items.length);$('tks').textContent=f0?'● '+f0.name+':  '+f0.items.slice(0,8).map(i=>i.t).join('   •   '):'Headlines unavailable – tap here to retry'}
 news();setInterval(news,600000);$('tks').parentNode.onclick=()=>{$('tks').textContent='Loading headlines…';news()};
 // cyber alerts (RSS: CISA, BleepingComputer, The Hacker News)
-let CF=[],ca=0;const HOT=/zero-day|0-day|actively exploited|critical|ransomware|breach|RCE|exploit|backdoor|malware/i;
+var CF=[],ca=0;var HOT=/zero-day|0-day|actively exploited|critical|ransomware|breach|RCE|exploit|backdoor|malware/i;
 async function cyb(){const fl=cfg.cyber.split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>({name:a[0].trim(),url:a[1].trim()}));
  const r=await Promise.allSettled(fl.map(f=>gf(f.url)));CF=fl.map((f,i)=>({name:f.name,items:r[i].status==='fulfilled'?r[i].value:[]}));if(ca>=CF.length)ca=0;rc()}
-function rc(){const t=$('ct');t.innerHTML='';CF.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.name;if(i===ca)b.className='on';b.onclick=()=>{ca=i;rc()};t.append(b)});
- const l=$('cl');l.innerHTML='';const f=CF[ca];if(!f||!f.items.length){l.textContent='No alerts loaded (check connection)';return}
- f.items.forEach(i=>{const d=document.createElement('div');if(HOT.test(i.t))d.className='hot';const a=document.createElement(i.u?'a':'span');a.textContent=i.t;if(i.u){a.href=i.u;a.target='_blank';a.rel='noopener noreferrer';a.className='feedlink'}d.append(a);const s=document.createElement('small');s.textContent=ago(i.d);d.append(s);l.append(d)})}
+function rc(){rn()}
 cyb();setInterval(cyb,900000);
+// global weather headlines (GDACS, Guardian extreme weather, FloodList)
+async function wnews(){const fl=cfg.wfeeds.split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>a[1].trim());
+ const r=await Promise.allSettled(fl.map(u=>gf(u)));
+ const L=r.map(x=>x.status==='fulfilled'?x.value.filter(i=>!/earthquake|volcan/i.test(i.t)).slice(0,6):[]);
+ const out=[],seen=new Set();for(let k=0;k<6;k++)L.forEach(l=>{const t=l[k]&&(l[k].t||'').trim();if(t&&!seen.has(t)){seen.add(t);out.push(t)}});
+ $('wks').textContent=out.length?'🌍 '+out.join('   •   '):'Global weather headlines unavailable – tap to retry'}
+wnews();setInterval(wnews,1200000);$('wkt').onclick=()=>{$('wks').textContent='Loading global weather headlines…';wnews()};
 // On this day / jokes / quick facts
 let HD={e:[]},hm='e',HIDX=0,RT=0,RV,CUR=null;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -193,9 +201,9 @@ document.querySelectorAll('#htab button[data-k]').forEach(b=>b.onclick=()=>{hm=b
 $('hnx').onclick=()=>{HIDX++;rh()};
 hist();setInterval(()=>{HIDX++;rh()},25000);setInterval(()=>{if(HD.day!==new Date().getDate())hist()},600000);
 // settings, fullscreen, wake lock
-$('cfg').onclick=()=>{$('sc').value=cfg.city;$('sr').value=cfg.radio;$('sn').value=cfg.rnews;$('sp').value=cfg.rsport;$('sf').value=cfg.feeds;$('sg').value=cfg.cyber;$('dlg').classList.add('o')};
+$('cfg').onclick=()=>{$('sc').value=cfg.city;$('sr').value=cfg.radio;$('sn').value=cfg.rnews;$('sp').value=cfg.rsport;$('sf').value=cfg.feeds;$('sg').value=cfg.cyber;$('sw').value=cfg.wfeeds;$('dlg').classList.add('o')};
 $('cx').onclick=()=>$('dlg').classList.remove('o');
-$('fm').onsubmit=e=>{e.preventDefault();cfg={city:$('sc').value.trim(),radio:$('sr').value.trim()||DR,rnews:$('sn').value.trim()||DRN,rsport:$('sp').value.trim()||DRS,feeds:$('sf').value.trim()||DF,cyber:$('sg').value.trim()||DCY};L.s('cfg',cfg);$('dlg').classList.remove('o');wx();pl();news();cyb()};
+$('fm').onsubmit=e=>{e.preventDefault();cfg={city:$('sc').value.trim(),radio:$('sr').value.trim()||DR,rnews:$('sn').value.trim()||DRN,rsport:$('sp').value.trim()||DRS,feeds:$('sf').value.trim()||DF,cyber:$('sg').value.trim()||DCY,wfeeds:$('sw').value.trim()||DW};L.s('cfg',cfg);$('dlg').classList.remove('o');wx();pl();news();cyb();wnews()};
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 async function lk(){try{await navigator.wakeLock.request('screen')}catch(e){}}lk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lk()});
 </script></body></html>
