@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>rBoLt's Smart Desk</title>
+<style>
+:root{--bg:#04060c;--pn:#0a1020;--dk:#050813;--cy:#00e5ff;--gold:#b44cff;--pk:#ff2e88;--tx:#dff6ff;--mu:#6f8aa6;--ln:rgba(0,229,255,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#02030a;color:var(--tx);font-family:"Segoe UI",Roboto,system-ui,sans-serif}
+#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50}
+#app{max-width:1100px;margin:auto;padding:10px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%;
+ background:radial-gradient(900px 400px at 85% -5%,rgba(180,76,255,.14),transparent),radial-gradient(800px 400px at 0% 10%,rgba(0,229,255,.10),transparent),
+ linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+.c{position:relative;background:linear-gradient(160deg,rgba(14,24,46,.92),rgba(7,11,22,.94));border:1px solid var(--ln);border-radius:6px;padding:12px;min-width:0;box-shadow:inset 0 0 22px rgba(0,229,255,.06),0 0 16px rgba(0,0,0,.5)}
+.c::before,.c::after{content:"";position:absolute;width:26px;height:26px;pointer-events:none}
+.c::before{top:-1px;left:-1px;border-top:2px solid var(--cy);border-left:2px solid var(--cy);border-radius:6px 0 0 0}
+.c::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-radius:0 0 6px 0}
+.full{grid-column:1/-1}
+.t{margin:0 0 8px;font-size:11px;color:var(--cy);display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.22em}
+h1{margin:0;font-size:22px;text-transform:uppercase;letter-spacing:.16em;color:#fff;text-shadow:0 0 14px var(--cy)}h1+small{color:var(--mu);letter-spacing:.08em}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{color:var(--pk);font-weight:800;letter-spacing:.2em;padding:4px 10px;border:1px solid var(--pk);border-radius:3px;text-shadow:0 0 8px var(--pk);box-shadow:0 0 10px rgba(255,46,136,.35)}
+#time{font-family:"Courier New",monospace;font-size:clamp(40px,11vw,100px);white-space:nowrap;overflow:hidden;max-width:100%;color:#e8fdff;text-shadow:0 0 6px var(--cy),0 0 22px var(--cy);background:var(--dk);border:1px solid var(--ln);border-radius:4px;padding:6px 8px;text-align:center;letter-spacing:.03em}
+#date{text-align:center;margin-top:8px;font-size:18px;letter-spacing:.12em;text-transform:uppercase}#dow{text-align:center;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--cy)}
+.pw{display:flex;gap:16px;background:var(--dk);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pw div{font-size:11px;color:var(--mu);letter-spacing:.18em}.pw p{margin:3px 0 0;font-size:22px;color:var(--cy);text-shadow:0 0 10px rgba(0,229,255,.6);letter-spacing:0}
+#wt{font-size:48px;font-weight:200;color:#fff;text-shadow:0 0 18px var(--cy)}#wd{font-size:15px;color:var(--cy);letter-spacing:.05em}
+#viz{display:flex;align-items:flex-end;gap:3px;height:90px;background:var(--dk);border:1px solid var(--ln);border-radius:4px;padding:6px;margin:6px 0}
+#viz i{flex:1;background:linear-gradient(var(--pk),var(--gold) 45%,var(--cy));border-radius:1px 1px 0 0;min-height:3px;box-shadow:0 0 6px rgba(0,229,255,.5)}
+.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#pl{background:var(--dk);border:1px solid var(--ln);border-radius:4px;height:220px;overflow:auto}
+#pl div{padding:8px;font-size:14px;border-bottom:1px solid rgba(0,229,255,.08)}#pl div.cur{background:rgba(0,229,255,.14);color:var(--cy);border-left:3px solid var(--cy);text-shadow:0 0 8px rgba(0,229,255,.6)}
+.bt{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+button,input,textarea{font:inherit;color:var(--tx);background:rgba(0,229,255,.07);border:1px solid var(--ln);border-radius:4px;padding:9px 12px}
+button{cursor:pointer;text-transform:uppercase;letter-spacing:.06em;font-size:13px}button:active{background:rgba(0,229,255,.25)}
+button.on{background:var(--cy);color:#001419;font-weight:700;box-shadow:0 0 12px rgba(0,229,255,.6)}.bt button{flex:1}
+input:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 8px rgba(0,229,255,.4)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--gold);border-bottom:1px solid var(--gold);padding:4px;letter-spacing:.18em;font-size:12px}
+td{padding:8px 4px;vertical-align:top;border-bottom:1px solid rgba(0,229,255,.1)}td:first-child{color:var(--cy);width:90px;font-family:monospace}
+tr.d td{opacity:.35;text-decoration:line-through}
+.ad{display:flex;gap:6px;margin-top:8px}.ad input{flex:1;min-width:0}.ad input.dl{flex:0 0 100px}
+.ft{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12px;color:var(--mu)}
+.ft div{background:#000;border:1px solid var(--ln);border-radius:3px;padding:5px 10px;color:#5dffb0;font-family:monospace;text-shadow:0 0 6px #5dffb0}
+#dlg{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:60}
+#dlg.o{display:flex}#dlg form{background:var(--pn);border:1px solid var(--cy);box-shadow:0 0 30px rgba(0,229,255,.3);padding:16px;border-radius:6px;width:min(520px,94vw);display:grid;gap:8px;max-height:94vh;overflow:auto}
+#dlg label{font-size:11px;color:var(--mu);display:grid;gap:3px;letter-spacing:.12em;text-transform:uppercase}
+.feedlink{color:inherit;text-decoration:none;display:block}.feedlink:hover{color:var(--cy)}
+.tk{cursor:pointer;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:14px;color:var(--pk);text-shadow:0 0 8px rgba(255,46,136,.5)}
+.tk span{display:inline-block;padding-left:100%;animation:tk 120s linear infinite}@keyframes tk{to{transform:translateX(-100%)}}
+.nt{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.nt button{padding:5px 9px;font-size:11px}
+#nl,#cl{max-height:172px;overflow:auto;-webkit-overflow-scrolling:touch}#nl div,#cl div{padding:7px 0;border-bottom:1px solid rgba(0,229,255,.1);font-size:14px}
+#nl small,#cl small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em}
+#cl div.hot{color:#ffd0e4;border-left:3px solid var(--pk);padding-left:8px;text-shadow:0 0 8px rgba(255,46,136,.4)}
+#emb{margin-top:8px;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:#000}#emb iframe{width:100%;height:100%;border:0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--ln);border-radius:3px}
+@media(max-width:700px){#app{grid-template-columns:1fr}.nc{grid-template-columns:1fr!important}}
+</style></head><body>
+<div id="veil"></div>
+<div id="app">
+ <div class="c full"><div class="hdr"><div><h1>rBoLt's Smart Desk</h1><small>Trust No One</small></div><span class="badge">DESK</span></div></div>
+ <div class="c full tk"><span id="tks">Loading headlines…</span></div>
+ <div class="c"><div id="time">--:--</div><div id="date"></div><div id="dow"></div>
+  <p class="t" style="margin-top:10px">Display backlight</p><input type="range" id="bl" min="0.15" max="1" step="0.05" value="1"></div>
+ <div style="display:grid;gap:10px;grid-auto-rows:min-content">
+ <div class="c" id="wx"><div class="t">Weather <span><button id="wxRefresh" style="padding:2px 8px">↻</button> <button id="cfg" style="padding:2px 8px">⚙</button></span></div><div id="wt">--</div><div id="wd">Set your city in ⚙</div></div>
+ <div class="c"><div class="pw"><div>BATTERY<p id="bat">--%</p></div><div>STATE<p id="chg">--</p></div><div>NETWORK<p id="net">--</p></div></div></div>
+ </div>
+ <div class="c full"><div class="t"><span id="hh">On this day</span><span id="hn"></span></div>
+  <div class="nt" id="htab"><button data-k="e" class="on">Events</button><button data-k="j">Jokes</button><button data-k="f">Facts</button><button id="hnx">Next ⏭</button></div>
+  <div style="display:flex;gap:14px;align-items:center;min-height:110px"><img id="himg" hidden alt="" style="width:110px;height:110px;object-fit:cover;border:1px solid var(--ln);border-radius:4px;flex:none">
+   <div style="min-width:0"><div id="hy" style="font-size:34px;color:var(--cy);text-shadow:0 0 14px var(--cy);font-weight:300">…</div><div id="ht" style="font-size:18px;line-height:1.4;cursor:pointer">Loading…</div><div id="hdl" style="font-size:18px;line-height:1.4;color:var(--cy);margin-top:8px;text-shadow:0 0 10px rgba(0,229,255,.5)"></div></div></div>
+  <div style="font-size:10px;color:var(--mu);margin-top:6px;letter-spacing:.12em">SOURCE: WIKIPEDIA</div></div>
+ <div style="display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)" class="full nc">
+ <div class="c"><div class="t">News</div><div class="nt" id="nt"></div><div id="nl">Loading…</div></div>
+ <div class="c"><div class="t">⚠ Cyber alerts</div><div class="nt" id="ct"></div><div id="cl">Loading…</div></div>
+ </div>
+ <div class="c full"><div class="t">♫ Music and Radio</div>
+  <div class="m"><div><div class="bt"><button id="tR" class="on">Music</button><button id="tN">News</button><button id="tP">Sports</button><button id="tF">Find</button><button id="tM">MP3</button><button id="sv" hidden>★ Save</button><button id="pk" hidden>+ Files</button><input type="file" id="fi" accept="audio/*" multiple hidden></div><div class="ad" id="fnd" hidden style="margin:0 0 6px"><input id="fq" placeholder="Search radio stations…"><button id="fgo">Go</button></div><div id="pl"></div></div>
+  <div><div id="viz"></div><div class="bt"><button id="pv">⏮</button><button id="pp">▶</button><button id="nx">⏭</button></div>
+  <div style="font-size:13px;color:var(--mu)" id="now">Nothing playing</div><div style="font-size:13px">Vol: <span id="vl">70</span>%</div><input type="range" id="vo" min="0" max="1" step="0.05" value="0.7"></div></div></div>
+ <div class="c full ft"><button id="fs">⛶ Fullscreen</button><div id="sig">Connected</div><span>rBoLt's Smart Desk</span></div>
+</div>
+<div id="dlg"><form id="fm">
+ <label>City (weather)<input id="sc" placeholder="e.g. Krakow"></label>
+ <label>Radio stations (Name|URL per line)<textarea id="sr" rows="5"></textarea></label>
+ <label>News radio (Name|URL per line)<textarea id="sn" rows="3"></textarea></label>
+ <label>Sports radio (Name|URL per line)<textarea id="sp" rows="3"></textarea></label>
+ <label>News feeds (Name|RSS URL per line)<textarea id="sf" rows="4"></textarea></label>
+ <label>Cyber alert feeds (Name|RSS URL per line)<textarea id="sg" rows="3"></textarea></label>
+ <div style="display:flex;gap:8px"><button class="on" type="submit">Save</button><button type="button" id="cx">Cancel</button></div></form></div>
+<audio id="au" crossorigin="anonymous"></audio>
+<script>
+const $=i=>document.getElementById(i);
+const L={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DR="SomaFM Groove Salad|https://ice1.somafm.com/groovesalad-128-mp3\nSomaFM DEF CON Radio|https://ice1.somafm.com/defcon-128-mp3\nSomaFM Secret Agent|https://ice1.somafm.com/secretagent-128-mp3\nSomaFM Lush|https://ice1.somafm.com/lush-128-mp3\nSomaFM Drone Zone|https://ice1.somafm.com/dronezone-128-mp3\nSomaFM Space Station|https://ice1.somafm.com/spacestation-128-mp3\nSomaFM Deep Space One|https://ice1.somafm.com/deepspaceone-128-mp3\nSomaFM cliqhop idm|https://ice1.somafm.com/cliqhop-128-mp3\nSomaFM PopTron|https://ice1.somafm.com/poptron-128-mp3\nSomaFM The Trip|https://ice1.somafm.com/thetrip-128-mp3\nSomaFM Vaporwaves|https://ice1.somafm.com/vaporwaves-128-mp3\nSomaFM Metal Detector|https://ice1.somafm.com/metal-128-mp3\nSomaFM Underground 80s|https://ice1.somafm.com/u80s-128-mp3\nSomaFM Seven Inch Soul|https://ice1.somafm.com/7soul-128-mp3\nSomaFM Black Rock FM|https://ice1.somafm.com/brfm-128-mp3\nRadio Paradise Main|https://stream.radioparadise.com/mp3-128\nRadio Paradise Mellow|https://stream.radioparadise.com/mellow-128\nRadio Paradise Rock|https://stream.radioparadise.com/rock-128\nNightride FM|https://stream.nightride.fm/nightride.mp3\nNightride Darksynth|https://stream.nightride.fm/darksynth.mp3\nNightride Chillsynth|https://stream.nightride.fm/chillsynth.mp3\nNightride Datawave|https://stream.nightride.fm/datawave.mp3";
+const DCY="CISA Alerts|https://www.cisa.gov/cybersecurity-advisories/all.xml\nBleepingComputer|https://www.bleepingcomputer.com/feed/\nThe Hacker News|https://feeds.feedburner.com/TheHackersNews";
+const DRN="BBC World Service|https://stream.live.vc.bbcmedia.co.uk/bbc_world_service\nBBC Radio 4|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm\nBBC Radio 5 Live|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live\nNPR News (US)|https://npr-ice.streamguys1.com/live.mp3\nLBC (UK)|https://media-ssl.musicradio.com/LBCUK";const DRS="BBC Radio 5 Live|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live\nBBC 5 Sports Extra|https://stream.live.vc.bbcmedia.co.uk/bbc_radio_five_live_sports_extra\ntalkSPORT|https://radio.talksport.com/stream";
+const DF="BBC News|https://feeds.bbci.co.uk/news/rss.xml\nFootball (BBC)|https://feeds.bbci.co.uk/sport/football/rss.xml\nFootball (Guardian)|https://www.theguardian.com/football/rss";
+let cfg=L.g('cfg',{city:'',sync:'',radio:DR});cfg.feeds=cfg.feeds||DF;cfg.cyber=cfg.cyber||DCY;cfg.rnews=cfg.rnews||DRN;cfg.rsport=cfg.rsport||DRS;if(cfg.radio.split('\n').length<=3&&/Groove Salad/.test(cfg.radio))cfg.radio=DR;
+// clock + calendar
+const p2=n=>String(n).padStart(2,'0');let lastDay=-1;
+function tick(){const d=new Date();$('time').textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}`;
+ $('date').textContent=d.toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'});$('dow').textContent=d.toLocaleDateString([],{weekday:'long'});
+ }
+setInterval(tick,1000);tick();
+// backlight
+$('bl').oninput=e=>$('veil').style.opacity=1-e.target.value;
+// battery + network
+if(!navigator.getBattery){$('bat').textContent='N/A';$('chg').textContent='Not supported'}else navigator.getBattery().then(b=>{const u=()=>{$('bat').textContent=Math.round(b.level*100)+'%';$('chg').textContent=b.charging?'Charging':'On battery'};u();b.onlevelchange=b.onchargingchange=u});
+function net(){const c=navigator.connection;$('net').textContent=navigator.onLine?(c&&c.effectiveType?c.effectiveType.toUpperCase():'Online'):'Offline';
+ $('sig').textContent=navigator.onLine?('Connected'+(c&&c.downlink?` · ${c.downlink} Mb/s`:'')):'No connection'}
+net();addEventListener('online',net);addEventListener('offline',net);setInterval(net,10000);
+// weather
+const WC={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+async function wx(){if(!cfg.city)return;try{let g=L.g('geo',null);
+ if(!g||g.q!==cfg.city){const r=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(cfg.city))).json();if(!r.results)throw 0;g={q:cfg.city,la:r.results[0].latitude,lo:r.results[0].longitude,n:r.results[0].name};L.s('geo',g)}
+ const w=(await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${g.la}&longitude=${g.lo}&current=temperature_2m,weather_code&timezone=auto`)).json()).current;
+ $('wt').textContent=Math.round(w.temperature_2m)+'°C';$('wd').textContent=(WC[w.weather_code]||'—')+' · '+g.n}catch(e){$('wd').textContent='Weather unavailable'}}
+wx();setInterval(wx,900000);$('wxRefresh').onclick=wx;
+// music
+const au=$('au');let mode='r',ix=-1,mp3=[],FR=[];const cur=()=>mode==='f'?FR:mode==='m'?mp3:ST();
+const LK={r:'radio',n:'rnews',p:'rsport'};const ST=()=>(cfg[LK[mode]]||'').split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>({name:a[0].trim(),url:a[1].trim()}));
+function pl(){const it=cur(),p=$('pl');p.innerHTML='';if(!it.length)p.textContent=mode==='f'?'Search for a station above':mode==='m'?'Tap + Files to pick MP3s':'Add stations in ⚙';
+ it.forEach((s,i)=>{const d=document.createElement('div');d.textContent=s.name;if(i===ix)d.className='cur';d.onclick=()=>go(i);p.append(d)})}
+let ac,an,data;function setupViz(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();const s=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=64;s.connect(an);an.connect(ac.destination);data=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}}
+function go(i){const it=cur();if(!it.length)return;ix=(i+it.length)%it.length;setupViz();if(ac&&ac.state==='suspended')ac.resume();au.src=it[ix].url;au.play().catch(()=>{});$('now').textContent=it[ix].name;pl()}
+function sm(m){mode=m;ix=-1;au.pause();['R','N','P','F','M'].forEach(k=>$('t'+k).classList.toggle('on',m===k.toLowerCase()));$('pk').hidden=m!=='m';$('fnd').hidden=m!=='f';$('sv').hidden=m!=='f';$('now').textContent='Nothing playing';pl()}
+$('tR').onclick=()=>sm('r');$('tM').onclick=()=>sm('m');$('tF').onclick=()=>sm('f');$('tN').onclick=()=>sm('n');$('tP').onclick=()=>sm('p');$('pk').onclick=()=>$('fi').click();
+$('fi').onchange=e=>{[...e.target.files].forEach(f=>mp3.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)}));pl();if(ix<0)go(0)};
+$('pp').onclick=()=>{if(ix<0)return go(0);au.paused?au.play():au.pause()};$('nx').onclick=()=>go(ix+1);$('pv').onclick=()=>go(ix-1);
+$('vo').oninput=e=>{au.volume=e.target.value;$('vl').textContent=Math.round(e.target.value*100)};au.volume=.7;
+au.onplay=()=>$('pp').textContent='⏸';au.onpause=()=>$('pp').textContent='▶';au.onended=()=>{if(mode==='m')go(ix+1)};
+au.onerror=()=>{if(ix>=0)$('now').textContent='Stream error – try another'};pl();
+// visualizer (real spectrum if stream allows it, otherwise animated)
+const V=$('viz');for(let i=0;i<24;i++)V.append(document.createElement('i'));
+setInterval(()=>{const playing=!au.paused;let real=false;if(an&&playing){an.getByteFrequencyData(data);real=data.some(v=>v>0)}
+ [...V.children].forEach((b,i)=>{const h=!playing?3:real?data[Math.min(i,data.length-1)]/255*100:15+Math.random()*80*(1-i/40);b.style.height=Math.max(3,h)+'%'})},90);
+// station search (radio-browser.info, open directory)
+async function fs(){const q=$('fq').value.trim();if(!q)return;$('pl').textContent='Searching…';
+ try{const b='https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&limit=25&order=clickcount&reverse=true&language=english&';
+  let r=await(await fetch(b+'name='+encodeURIComponent(q))).json();if(!r.length)r=await(await fetch(b+'tag='+encodeURIComponent(q))).json();
+  FR=r.map(x=>({name:x.name.trim()+(x.countrycode?' · '+x.countrycode:''),url:x.url_resolved||x.url})).filter(x=>x.url);ix=-1;pl()}catch(e){$('pl').textContent='Search failed (check connection)'}}
+$('fgo').onclick=fs;$('fq').onkeydown=e=>{if(e.key==='Enter')fs()};
+$('sv').onclick=()=>{const x=FR[ix];if(!x)return;cfg.radio+='\n'+x.name.replace('|','-')+'|'+x.url;L.s('cfg',cfg);$('sv').textContent='✓ Saved';setTimeout(()=>$('sv').textContent='★ Save',1500)};
+// news (RSS direct, falls back to rss2json)
+let NF=[],na=0;
+const feeds=()=>cfg.feeds.split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>({name:a[0].trim(),url:a[1].trim()}));
+const ago=d=>{const x=new Date(/^\d{4}-/.test(d||'')?d.replace(' ','T')+'Z':d);if(isNaN(x))return '';const m=Math.round((Date.now()-x)/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const tf=(u,ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+function prs(t){return [...new DOMParser().parseFromString(t,'text/xml').querySelectorAll('item,entry')].slice(0,15).map(i=>{const q=k=>i.querySelector(k),l=q('link');
+ return {t:((q('title')||{}).textContent||'Untitled').trim(),d:((q('pubDate')||q('updated')||q('published')||{}).textContent),u:l?(l.getAttribute('href')||l.textContent||'').trim():''}})}
+async function gf(u){
+ try{const r=await tf(u);if(r.ok){const x=prs(await r.text());if(x.length)return x}}catch(e){}
+ try{const r=await tf('https://api.allorigins.win/raw?url='+encodeURIComponent(u));if(r.ok){const x=prs(await r.text());if(x.length)return x}}catch(e){}
+ const j=await(await tf('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();return j.items.slice(0,15).map(i=>({t:i.title,d:i.pubDate,u:i.link||''}))}
+function rn(){const nt=$('nt');nt.innerHTML='';NF.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.name;if(i===na)b.className='on';b.onclick=()=>{na=i;rn()};nt.append(b)});
+ const l=$('nl');l.innerHTML='';const f=NF[na];if(!f||!f.items.length){l.textContent='No headlines (check connection)';return}
+ f.items.forEach(i=>{const d=document.createElement('div');const a=document.createElement(i.u?'a':'span');a.textContent=i.t;if(i.u){a.href=i.u;a.target='_blank';a.rel='noopener noreferrer';a.className='feedlink'}d.append(a);const s=document.createElement('small');s.textContent=ago(i.d);d.append(s);l.append(d)})}
+async function news(){const fl=feeds();const r=await Promise.allSettled(fl.map(f=>gf(f.url)));
+ NF=fl.map((f,i)=>({name:f.name,items:r[i].status==='fulfilled'?r[i].value:[]}));if(na>=NF.length)na=0;rn();
+ const f0=NF.find(f=>f.items.length);$('tks').textContent=f0?'● '+f0.name+':  '+f0.items.slice(0,8).map(i=>i.t).join('   •   '):'Headlines unavailable – tap here to retry'}
+news();setInterval(news,600000);$('tks').parentNode.onclick=()=>{$('tks').textContent='Loading headlines…';news()};
+// cyber alerts (RSS: CISA, BleepingComputer, The Hacker News)
+let CF=[],ca=0;const HOT=/zero-day|0-day|actively exploited|critical|ransomware|breach|RCE|exploit|backdoor|malware/i;
+async function cyb(){const fl=cfg.cyber.split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>({name:a[0].trim(),url:a[1].trim()}));
+ const r=await Promise.allSettled(fl.map(f=>gf(f.url)));CF=fl.map((f,i)=>({name:f.name,items:r[i].status==='fulfilled'?r[i].value:[]}));if(ca>=CF.length)ca=0;rc()}
+function rc(){const t=$('ct');t.innerHTML='';CF.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.name;if(i===ca)b.className='on';b.onclick=()=>{ca=i;rc()};t.append(b)});
+ const l=$('cl');l.innerHTML='';const f=CF[ca];if(!f||!f.items.length){l.textContent='No alerts loaded (check connection)';return}
+ f.items.forEach(i=>{const d=document.createElement('div');if(HOT.test(i.t))d.className='hot';const a=document.createElement(i.u?'a':'span');a.textContent=i.t;if(i.u){a.href=i.u;a.target='_blank';a.rel='noopener noreferrer';a.className='feedlink'}d.append(a);const s=document.createElement('small');s.textContent=ago(i.d);d.append(s);l.append(d)})}
+cyb();setInterval(cyb,900000);
+// On this day / jokes / quick facts
+let HD={e:[]},hm='e',HIDX=0,RT=0,RV,CUR=null;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const HT={e:()=>'On this day · '+new Date().toLocaleDateString([],{day:'numeric',month:'long'}),j:()=>'Quick joke',f:()=>'Quick fact'};
+async function hist(){const d=new Date();try{const r=await tf(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/${p2(d.getMonth()+1)}/${p2(d.getDate())}`,10000);if(!r.ok)throw 0;const j=await r.json();
+ HD={e:shuf([...(j.selected||[]),...(j.events||[])].slice(0,40)),day:d.getDate()};HIDX=0;if(hm==='e')rh()}catch(e){if(hm==='e')$('ht').textContent='History unavailable (check connection)'}}
+async function pick(){
+ if(hm==='e'){const l=HD.e;if(!l.length)return null;const it=l[HIDX%l.length],pg=(it.pages||[]).find(x=>x.thumbnail);return{y:it.year,t:it.text,img:pg?pg.thumbnail.source:'',n:(HIDX%l.length+1)+' / '+l.length}}
+ if(hm==='j'){try{const j=await(await tf('https://v2.jokeapi.dev/joke/Programming,Misc,Pun?safe-mode&blacklistFlags=nsfw,religious,political,racist,sexist,explicit')).json();if(j.error)throw 0;
+   return j.type==='twopart'?{y:'Joke time',t:j.setup,dl:j.delivery}:{y:'Joke time',t:j.joke}}
+  catch(e){try{const j=await(await tf('https://official-joke-api.appspot.com/random_joke')).json();return{y:'Joke time',t:j.setup,dl:j.punchline}}catch(e2){return null}}}
+ try{const j=await(await tf('https://uselessfacts.jsph.pl/api/v2/facts/random?language=en')).json();return{y:'Did you know?',t:j.text}}catch(e){return null}}
+async function rh(){const my=++RT;clearTimeout(RV);
+ document.querySelectorAll('#htab button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===hm));$('hh').textContent=HT[hm]();
+ const it=await pick();if(my!==RT)return;CUR=it;$('hdl').textContent='';const im=$('himg');
+ if(!it){$('hy').textContent='…';$('ht').textContent='Nothing to show (check connection)';$('hn').textContent='';im.hidden=true;return}
+ $('hy').textContent=it.y;$('ht').textContent=it.t;$('hn').textContent=it.n||'';
+ if(it.img){im.src=it.img;im.hidden=false;im.onerror=()=>{im.hidden=true}}else im.hidden=true;
+ if(it.dl)RV=setTimeout(()=>{$('hdl').textContent=it.dl},5000)}
+$('ht').onclick=()=>{if(CUR&&CUR.dl){clearTimeout(RV);$('hdl').textContent=CUR.dl}};
+document.querySelectorAll('#htab button[data-k]').forEach(b=>b.onclick=()=>{hm=b.dataset.k;HIDX=0;rh()});
+$('hnx').onclick=()=>{HIDX++;rh()};
+hist();setInterval(()=>{HIDX++;rh()},25000);setInterval(()=>{if(HD.day!==new Date().getDate())hist()},600000);
+// settings, fullscreen, wake lock
+$('cfg').onclick=()=>{$('sc').value=cfg.city;$('sr').value=cfg.radio;$('sn').value=cfg.rnews;$('sp').value=cfg.rsport;$('sf').value=cfg.feeds;$('sg').value=cfg.cyber;$('dlg').classList.add('o')};
+$('cx').onclick=()=>$('dlg').classList.remove('o');
+$('fm').onsubmit=e=>{e.preventDefault();cfg={city:$('sc').value.trim(),radio:$('sr').value.trim()||DR,rnews:$('sn').value.trim()||DRN,rsport:$('sp').value.trim()||DRS,feeds:$('sf').value.trim()||DF,cyber:$('sg').value.trim()||DCY};L.s('cfg',cfg);$('dlg').classList.remove('o');wx();pl();news();cyb()};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+async function lk(){try{await navigator.wakeLock.request('screen')}catch(e){}}lk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lk()});
+</script></body></html>

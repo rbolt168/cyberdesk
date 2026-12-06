@@ -1,0 +1,1 @@
+{"appId":"com.deskdisplay.app","appName":"Desk Display","webDir":"www","server":{"androidScheme":"https"},"android":{"allowMixedContent":true},"plugins":{"CapacitorHttp":{"enabled":true}}}
