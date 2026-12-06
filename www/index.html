@@ -54,8 +54,18 @@ tr.d td{opacity:.35;text-decoration:line-through}
 #nl div.hot{color:#ffd0e4;border-left:3px solid var(--pk);padding-left:8px;text-shadow:0 0 8px rgba(255,46,136,.4)}
 #emb{margin-top:8px;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:#000}#emb iframe{width:100%;height:100%;border:0}
 #wx{display:flex;flex-direction:column}.wk{padding:10px 0 2px;margin-top:auto;font-size:19px;line-height:1.3;color:#bff6ff;text-shadow:0 0 8px rgba(0,229,255,.35);border-top:1px solid var(--ln)}.wk span{animation-duration:220s}
+/* no-wrap, self-scaling layout */
+.hdr{flex-wrap:nowrap}.hdr>div:first-child{min-width:0;flex:1 1 0}
+.hdr h1{font-size:clamp(15px,2.8vw,22px);letter-spacing:clamp(.03em,.45vw,.16em);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr small{display:block;font-size:clamp(10px,1.5vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .pw{flex:none;gap:clamp(8px,1.6vw,16px);padding:6px clamp(6px,1.4vw,12px)}
+.hdr .pw div{font-size:clamp(8px,1.1vw,11px);letter-spacing:clamp(.04em,.15vw,.18em);white-space:nowrap}
+.hdr .pw p{font-size:clamp(13px,2vw,18px)}
+.hdr .pw input[type=range]{width:clamp(56px,10vw,110px)}
+.nt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nt::-webkit-scrollbar{display:none}.nt button{flex:0 0 auto;white-space:nowrap}
+.bt{flex-wrap:nowrap}.bt button{min-width:0;padding:9px clamp(4px,1vw,12px);font-size:clamp(10px,1.5vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--ln);border-radius:3px}
-@media(max-width:700px){#app{grid-template-columns:1fr}.nc{grid-template-columns:1fr!important}}
+@media(max-width:520px){#app{grid-template-columns:1fr}.nc{grid-template-columns:1fr!important}}
 </style></head><body>
 <div id="veil"></div>
 <div id="app">
