@@ -54,7 +54,7 @@ jobs:
               super.onWindowFocusChanged(hasFocus);
               if (hasFocus) immersive();
             }
-            @Override protected void onDestroy() {
+            @Override public void onDestroy() {
               try { unregisterReceiver(power); } catch (Exception e) {}
               super.onDestroy();
             }
